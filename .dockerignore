@@ -1,0 +1,27 @@
+# Dependencies & build output
+node_modules/
+dist/
+coverage/
+
+# Local runtime state & uploads (never bake into image)
+data/
+uploads/
+*.db
+*.db-wal
+*.db-shm
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# VCS, CI, docs & IDE metadata
+.git/
+.github/
+.aistudio/
+.playwright-cli/
+docs/
+README.md
+GEMINI.md
+*.log
+.DS_Store

@@ -9,7 +9,7 @@ RUN apt-get update \
   && rm -rf /var/lib/apt/lists/*
 
 COPY package*.json ./
-RUN npm ci
+RUN if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
 
 COPY . .
 RUN npm run build
@@ -33,7 +33,10 @@ COPY --from=builder /app/server.ts ./server.ts
 COPY --from=builder /app/server ./server
 COPY --from=builder /app/src/assets ./src/assets
 
-RUN mkdir -p /app/data /app/uploads
+RUN mkdir -p /app/data /app/uploads \
+  && chown -R node:node /app
+
+USER node
 
 EXPOSE 3000
 

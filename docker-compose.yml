@@ -1,5 +1,9 @@
 services:
   strataboard:
+    # To pull a pre-built GHCR image instead of building locally, set:
+    #   STRATABOARD_IMAGE=ghcr.io/<owner>/<repo>:latest
+    # and run: docker compose up -d --no-build
+    image: ${STRATABOARD_IMAGE:-strataboard:local}
     build:
       context: .
       dockerfile: Dockerfile
@@ -16,6 +20,7 @@ services:
       ENABLE_DEMO_AUTH: "${ENABLE_DEMO_AUTH:-true}"
       ADMIN_EMAIL: "${ADMIN_EMAIL:-}"
       ADMIN_PASSWORD: "${ADMIN_PASSWORD:-}"
+      APP_URL: "${APP_URL:-http://localhost:3000}"
     volumes:
       - strataboard_data:/app/data
       - strataboard_uploads:/app/uploads
