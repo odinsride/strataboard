@@ -1,0 +1,31 @@
+services:
+  strataboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: strataboard
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATA_DIR: /app/data
+      UPLOAD_DIR: /app/uploads
+      SESSION_SECRET: "${SESSION_SECRET:-}"
+      ENABLE_DEMO_AUTH: "${ENABLE_DEMO_AUTH:-true}"
+      ADMIN_EMAIL: "${ADMIN_EMAIL:-}"
+      ADMIN_PASSWORD: "${ADMIN_PASSWORD:-}"
+    volumes:
+      - strataboard_data:/app/data
+      - strataboard_uploads:/app/uploads
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+volumes:
+  strataboard_data:
+  strataboard_uploads:

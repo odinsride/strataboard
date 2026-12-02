@@ -1,0 +1,8 @@
+{
+  "name": "StrataBoard",
+  "description": "Self-hostable Kanban and horizontal swimlane project workspace with list view, file attachments, granular per-board access control, activity logs, dark mode, SQLite backend, and Docker Compose support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
